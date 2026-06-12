@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peacock &amp; Pearl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #FFD5BF;
+      --navy-mid:#FFCAAF;
+      --sand:    #5A3820;
+      --gold:    #B05E28;
+      --gold-lt: #C97540;
+      --cream:   #2E1A0E;
+      --muted:   #7A5040;
+      --white:   #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem 1.4rem 16rem;
+      background: transparent;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(255,213,191,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sand);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold-lt); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 20vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #FFBFA0 0%, #FFD5BF 50%, #FFE0D0 100%);
+    }
+    /* Subtle grid overlay */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(176,94,40,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(176,94,40,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    /* Animated chart SVG */
+    .hero-chart {
+      position: absolute; bottom: 0; right: 0;
+      width: 55%; height: 70%;
+      opacity: 0.12;
+    }
+    .hero-chart path {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawLine 3s ease forwards 0.6s;
+    }
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Gold accent vertical line */
+    .hero-accent-line {
+      position: absolute; left: 4rem; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold) 40%, var(--gold) 60%, transparent);
+      opacity: 0.35;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 4rem 0 16rem;
+      max-width: 780px;
+    }
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+    .hero-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 6vw, 5.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.5s;
+    }
+    .hero-heading em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+    .hero-sub {
+      margin-top: 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--sand);
+      max-width: 480px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.75s;
+    }
+    .hero-cta {
+      margin-top: 3rem;
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 1s;
+      transition: gap 0.2s;
+    }
+    .hero-cta:hover { gap: 1.2rem; }
+    .hero-cta::after {
+      content: '→';
+      font-size: 1rem;
+    }
+
+    .hero-scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.4s;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 7rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-label {
+      font-size: 0.68rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .about-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.25;
+      color: var(--cream);
+    }
+    .about-body {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--sand);
+    }
+    .about-body p + p { margin-top: 1.2rem; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--gold-lt);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    /* ── SECTORS ── */
+    .sectors-section {
+      padding: 6rem 4rem;
+      background: var(--navy-mid);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 300;
+      color: var(--cream);
+    }
+
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .sector-card {
+      position: relative;
+      padding: 2.8rem 2.2rem;
+      border: 1px solid rgba(201,168,76,0.15);
+      background: rgba(255,255,255,0.45);
+      cursor: default;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .sector-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .sector-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-4px);
+    }
+    .sector-card:hover::before { opacity: 1; }
+    .sector-icon {
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+      opacity: 0.8;
+    }
+    .sector-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+    .sector-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .sector-arrow { display: none; }
+
+    /* ── PHILOSOPHY ── */
+    .philosophy {
+      padding: 8rem 4rem;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .philosophy-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--cream);
+      position: relative;
+    }
+    .philosophy-quote::before {
+      content: '';
+      position: absolute; left: -1.2rem; top: -0.5rem;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.3;
+      font-style: normal;
+      line-height: 1;
+    }
+    .philosophy-attr {
+      margin-top: 2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      padding: 6rem 4rem;
+      background: linear-gradient(to bottom, var(--navy-mid), var(--navy));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .contact-left { flex: 1; }
+    .contact-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .contact-sub {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--sand);
+      line-height: 1.8;
+    }
+    .contact-right { flex-shrink: 0; }
+    .btn-gold {
+      display: inline-block;
+      padding: 1rem 2.4rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-gold:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 4rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .footer-email {
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: opacity 0.2s;
+    }
+    .footer-email:hover { opacity: 0.7; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { gap: 1.6rem; }
+      .hero-content { padding: 0 2rem; }
+      .about { grid-template-columns: 1fr; gap: 2.5rem; padding: 5rem 2rem; }
+      .sectors-section { padding: 5rem 2rem; }
+      .contact-section { flex-direction: column; padding: 5rem 2rem; text-align: center; }
+      footer { padding: 2.5rem 2rem; flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-heading { font-size: 2.8rem; }
+      .hero-accent-line { display: none; }
+      .sectors-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="main-nav">
+    <a href="#" class="nav-logo">Peacock &amp; Pearl</a>
+
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+
+    <!-- Ambient market-chart SVG -->
+    <svg class="hero-chart" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 420 C80 400 120 360 200 300 C280 240 320 280 400 220 C480 160 520 100 600 80 C680 60 720 120 800 90"
+            stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+      <path d="M0 460 C80 440 140 400 220 360 C300 320 340 350 420 290 C500 230 560 180 640 160 C720 140 760 200 800 180"
+            stroke="#C9A84C" stroke-width="1" fill="none" opacity="0.5"/>
+      <!-- Data point dots -->
+      <circle cx="200" cy="300" r="3" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="400" cy="220" r="3" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="600" cy="80"  r="3" fill="#C9A84C" opacity="0.6"/>
+      <circle cx="800" cy="90"  r="4" fill="#C9A84C" opacity="0.9"/>
+    </svg>
+
+    <div class="hero-content">
+
+      <a href="#sectors" class="hero-cta">Explore our products</a>
+    </div>
+
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about">
+      <div>
+        <p class="about-label">Who We Are</p>
+        <h2 class="about-heading">Creative.<br/>Accessible.<br/>Long-Horizon.</h2>
+        <div class="about-stats">
+          <div>
+            <div class="stat-num">Woman</div>
+            <div class="stat-label">Owned</div>
+          </div>
+          <div>
+            <div class="stat-num">U.S.A.</div>
+            <div class="stat-label">Made</div>
+          </div>
+          <div>
+            <div class="stat-num">Custom</div>
+            <div class="stat-label">Apparel</div>
+          </div>
+          <div>
+            <div class="stat-num">Bulk</div>
+            <div class="stat-label">Orders</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-body">
+        <p>
+          Peacock &amp; Pearl is a stationary and apparel company built on the belief that journal supplies and clothing does not need to be boring. We concentrate our attention on unique designs, exquisite craftsmanship and durability rather than transient exposure.
+        </p>
+        <p>
+          Our team brings decades of operational and financial experience to fulfil every order. We work alongside founders and management teams offering not only our design services, but also strategic guidance, relevant options and extensive client support, that larger institutions do not provide.
+        </p>
+        <p>
+          Journaling Tools, Printed Hoodies, Printed T-shirts, Printed Toddler T-shirts, Printed Aprons and Printed Tote-Bags are all in our Wheelhouse. For more inspiration, check us out at @peacockandpearl_ on Instagram.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECTORS -->
+  <section id="sectors" class="sectors-section">
+    <div class="section-header">
+      <p class="section-label">Shop</p>
+      <h2 class="section-heading">Our Current Bestsellers</h2>
+    </div>
+    <div class="sectors-grid">
+
+      <div class="sector-card" style="padding:0; overflow:hidden;">
+        <img src="RavenWings.png" alt="RavenWings Scissors" style="width:100%; border-radius:4px; display:block;" />
+        <span class="sector-arrow">→</span>
+      </div>
+
+      <div class="sector-card" style="padding:0; overflow:hidden; min-height:300px; position:relative;">
+        <img src="kid.png" alt="Clothing" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;" />
+      </div>
+
+      <div class="sector-card" style="padding:0; overflow:hidden; min-height:300px; position:relative;">
+        <img src="Apparel.JPEG" alt="RavenWings Scissors" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;" />
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PHILOSOPHY -->
+  <section id="philosophy">
+    <div class="philosophy">
+      <p class="section-label">Our Philosophy</p>
+      <blockquote class="philosophy-quote">
+        Transparency &amp; Product Satisfaction
+      </blockquote>
+      <p class="philosophy-attr">— Peacock &amp; Pearl</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-section">
+      <div class="contact-left">
+        <h2 class="contact-heading">Begin a<br/>conversation.</h2>
+        <p class="contact-sub">
+          We engage with a small number of new collaborations each year.<br />
+          Reach out if you believe there is a basis for a partnership.
+        </p>
+      </div>
+      <div class="contact-right">
+        <a href="mailto:peacockandpearlinfo@gmail.com" class="footer-email">info@peacockandpearl.com</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <script>
+    // Sticky nav on scroll
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+  </script>
+
+</body>
+</html>
